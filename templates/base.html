@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}My site{% endblock %}</title>
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('core.index') }}">Home</a> |
+        <a href="{{ url_for('core.about') }}">About</a> |
+        <a href="{{ url_for('core.contacts') }}">Contacts</a>
+    </nav>
+    <hr>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
