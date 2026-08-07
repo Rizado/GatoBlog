@@ -1,18 +1,57 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="{{ g.current_lang }}">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}My site{% endblock %}</title>
+    <title>{% block title %}Мой сайт{% endblock %}</title>
+    <style>
+        .lang-switcher {
+            display: inline-flex;
+            gap: 10px;
+            margin-left: 20px;
+        }
+
+        .lang-switcher a, .lang-switcher span {
+            padding: 5px 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .lang-switcher a:hover {
+            background-color: #f0f0f0;
+        }
+
+        .lang-switcher .active {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+    </style>
 </head>
 <body>
-    <nav>
-        <a href="{{ url_for('core.index') }}">Home</a> |
-        <a href="{{ url_for('core.about') }}">About</a> |
-        <a href="{{ url_for('core.contacts') }}">Contacts</a>
-    </nav>
-    <hr>
-    <main>
-        {% block content %}{% endblock %}
-    </main>
+<nav>
+    <a href="{{ url_for('core.index') }}">Главная</a> |
+    <a href="{{ url_for('core.about') }}">О нас</a> |
+    <a href="{{ url_for('core.contacts') }}">Контакты</a>
+
+    <div class="lang-switcher">
+        {% for locale in locales %}
+        {% if locale.code != g.current_lang %}
+        <a href="{{ url_for_lang(locale.code) }}" title="{{ locale.name }}">
+            {{ locale.native_name }}
+        </a>
+        {% else %}
+        <span class="active" title="{{ locale.name }}">
+                        {{ locale.native_name }}
+                    </span>
+        {% endif %}
+        {% endfor %}
+    </div>
+</nav>
+<hr>
+<main>
+    {% block content %}{% endblock %}
+</main>
 </body>
 </html>
