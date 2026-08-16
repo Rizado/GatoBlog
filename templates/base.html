@@ -2,8 +2,25 @@
 <html lang="{{ g.current_lang }}">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}Мой сайт{% endblock %}</title>
+    <title>{% block title %}{{ _('My site') }}{% endblock %}</title>
     <style>
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-links li a {
+            padding: 0.5rem 1rem;
+        }
+
         .lang-switcher {
             display: inline-flex;
             gap: 10px;
@@ -31,9 +48,11 @@
 </head>
 <body>
 <nav>
-    <a href="{{ url_for('core.index') }}">Главная</a> |
-    <a href="{{ url_for('core.about') }}">О нас</a> |
-    <a href="{{ url_for('core.contacts') }}">Контакты</a>
+    <ul class="nav-links">
+        <li><a href="{{ url_for('core.index') }}">{{ _('Page main') }}</a></li>
+        <li><a href="{{ url_for('core.about') }}">{{ _('Page about') }}</a></li>
+        <li><a href="{{ url_for('core.contacts') }}">{{ _('Page contacts') }}</a></li>
+    </ul>
 
     <div class="lang-switcher">
         {% for locale in locales %}
@@ -48,9 +67,25 @@
         {% endif %}
         {% endfor %}
     </div>
+    <div class="auth-links">
+        {% if current_user.is_authenticated %}
+        {{ _('Hi') }}, {{ current_user.user_name }}! |
+        <a href="{{ url_for('core.logout') }}">{{ _('Logout') }}</a>
+        {% else %}
+        <a href="{{ url_for('core.login') }}">{{ _('Login') }}</a> |
+        <a href="{{ url_for('core.register') }}">{{ _('Register') }}</a>
+        {% endif %}
+    </div>
 </nav>
 <hr>
 <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }}">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
     {% block content %}{% endblock %}
 </main>
 </body>

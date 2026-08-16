@@ -1,0 +1,144 @@
+# Spanish translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-08-15 11:57+0300\n"
+"PO-Revision-Date: 2026-08-07 15:22+0300\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: core/forms.py:8 core/forms.py:25
+msgid "User name"
+msgstr "Nombre de usuario"
+
+#: core/forms.py:12 core/forms.py:33
+msgid "Password"
+msgstr "Contraseña"
+
+#: core/forms.py:16
+msgid "Remember me"
+msgstr "Acuérdate de mí"
+
+#: core/forms.py:19 templates/base.html:75 templates/login.html:3
+#: templates/login.html:6 templates/register.html:61
+msgid "Login"
+msgstr "Entrar"
+
+#: core/forms.py:27
+msgid "Your nickname"
+msgstr "Tu apodo"
+
+#: core/forms.py:35
+msgid "Minimum 8 symbols"
+msgstr "8 símbolos mínimo"
+
+#: core/forms.py:37
+msgid "Confirm password"
+msgstr "Confirme tu conraseña"
+
+#: core/forms.py:38
+msgid "Passwords must match"
+msgstr "Contraseñas deben coincidir"
+
+#: core/forms.py:39
+msgid "Repeat your password"
+msgstr "Repite tu contraseña"
+
+#: core/forms.py:41
+msgid "I have read and agree to the terms and conditions"
+msgstr "He leído y estoy de acuerdo  con todos los términos y condiciones"
+
+#: core/forms.py:45 templates/base.html:76 templates/login.html:42
+#: templates/register.html:3 templates/register.html:6
+msgid "Register"
+msgstr "Registrar"
+
+#: core/forms.py:52
+msgid "This username is in use. Please choose a different one."
+msgstr "Este nombre de usuario ya está usado. Elige otro nombre."
+
+#: core/forms.py:57
+msgid "This email is already registered. Please choose a different one."
+msgstr ""
+"Este correo electrónico ya está registrado. Por favor, elige otra "
+"dirección."
+
+#: core/views.py:36
+msgid "Your account is inactive or blocked."
+msgstr "Tu cuenta está inactiva o bloqueada."
+
+#: core/views.py:39
+msgid "You successfully logged into a system."
+msgstr "Has entrado exitosamente."
+
+#: core/views.py:46
+msgid "Incorrect user name or password."
+msgstr "Tu nombre de usuario o contraseña no está correcto."
+
+#: core/views.py:68
+msgid "Your registration is successful! Now you can login."
+msgstr "¡Tu registración es exitosamente! Puedes entrar ahora."
+
+#: core/views.py:78
+msgid "You successfully logged out from a system."
+msgstr "Has salido del sitio."
+
+#: templates/about.html:2 templates/about.html:4 templates/base.html:53
+msgid "Page about"
+msgstr "Acerca"
+
+#: templates/about.html:5
+msgid "We make excellent sites."
+msgstr "Hacemos los sitios excelentes."
+
+#: templates/base.html:5
+msgid "My site"
+msgstr "Mi Sitio"
+
+#: templates/base.html:52 templates/index.html:2
+msgid "Page main"
+msgstr "Inicio"
+
+#: templates/base.html:54 templates/contacts.html:2 templates/contacts.html:4
+msgid "Page contacts"
+msgstr "Contactos"
+
+#: templates/base.html:72
+msgid "Hi"
+msgstr "¡Hola"
+
+#: templates/base.html:73
+msgid "Logout"
+msgstr "Salir"
+
+#: templates/contacts.html:5
+msgid "Write us"
+msgstr "Escríbenos"
+
+#: templates/index.html:4
+msgid "Welcome to main page!"
+msgstr "¡Bienvenido a la página inicia!"
+
+#: templates/index.html:5
+msgid "This is test page of the step № 1."
+msgstr "Esa es la página de prueba del paso número 1."
+
+#: templates/login.html:42
+msgid "Don't have an account?"
+msgstr "¿No tienes cuenta?"
+
+#: templates/register.html:61
+msgid "Already registered?"
+msgstr "¿Ya estás registrado?"
+

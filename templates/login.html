@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _('Login') }}{% endblock %}
+
+{% block content %}
+<h1>{{ _('Login') }}</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<form method="POST" style="max-width: 400px;">
+    {{ form.hidden_tag() }}
+
+    <div style="margin-bottom: 15px;">
+        {{ form.username.label }}
+        {{ form.username() }}
+        {% for error in form.username.errors %}
+            <span class="error" style="color: red; font-size: 0.9em;">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        {{ form.password.label }}
+        {{ form.password() }}
+        {% for error in form.password.errors %}
+            <span class="error" style="color: red; font-size: 0.9em;">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        {{ form.remember() }} {{ form.remember.label }}
+    </div>
+
+    {{ form.submit() }}
+</form>
+
+<p style="margin-top: 20px;">{{ _('Don\'t have an account?') }} <a href="{{ url_for('core.register') }}">{{ _('Register') }}</a></p>
+{% endblock %}

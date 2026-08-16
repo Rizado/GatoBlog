@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _('Register') }}{% endblock %}
+
+{% block content %}
+<h1>{{ _('Register') }}</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<form method="POST" style="max-width: 400px;">
+    {{ form.hidden_tag() }}
+
+    <div style="margin-bottom: 15px;">
+        {{ form.user_name.label }}
+        {{ form.user_name() }}
+        {% for error in form.user_name.errors %}
+            <span class="error" style="color: red; font-size: 0.9em;">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        {{ form.user_email.label }}
+        {{ form.user_email() }}
+        {% for error in form.user_email.errors %}
+            <span class="error" style="color: red; font-size: 0.9em;">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        {{ form.password.label }}
+        {{ form.password() }}
+        {% for error in form.password.errors %}
+            <span class="error" style="color: red; font-size: 0.9em;">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        {{ form.confirm_password.label }}
+        {{ form.confirm_password() }}
+        {% for error in form.confirm_password.errors %}
+            <span class="error" style="color: red; font-size: 0.9em;">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        {{ form.accept_terms() }} {{ form.accept_terms.label }}
+        {% for error in form.accept_terms.errors %}
+            <span class="error" style="color: red; font-size: 0.9em;">{{ error }}</span>
+        {% endfor %}
+    </div>
+
+    {{ form.submit() }}
+</form>
+
+<p style="margin-top: 20px;">{{ _('Already registered?') }} <a href="{{ url_for('core.login') }}">{{ _('Login') }}</a></p>
+{% endblock %}
